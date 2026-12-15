@@ -2,24 +2,20 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import canvasConfetti from "canvas-confetti";
-import { caption, div } from "framer-motion/client";
 
 let sharedAudioCtx = null;
-
 const playRetroSound = (type) => {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
     if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
-
     const ctx = sharedAudioCtx;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.connect(gain);
     gain.connect(ctx.destination);
     const currentTime = ctx.currentTime;
-
     if (type === "click") {
       osc.type = "sine";
       osc.frequency.setValueAtTime(587.33, currentTime);
@@ -40,7 +36,6 @@ const playRetroSound = (type) => {
       gain.gain.setValueAtTime(0.1, currentTime);
       gain.gain.exponentialRampToValueAtTime(0.00001, currentTime + 0.2);
       osc.start();
-
       const osc2 = ctx.createOscillator();
       const gain2 = ctx.createGain();
       osc2.connect(gain2);
@@ -76,8 +71,8 @@ export default function BirthdayApp() {
     file: "/teaser.m4a",
   };
   const mainTrack = {
-    title: "Mimi na wewe ",
-    artist: "Bridget Blue ft Nikita Kering na Modi😂",
+    title: "Like it was",
+    artist: "Brent Faiyaz",
     file: "/song.m4a",
   };
 
@@ -89,19 +84,18 @@ export default function BirthdayApp() {
     { id: "e5", image: "/mrembo.jpeg", caption: "Raise your hand if your birthday is coming up😝😝😝😂😂🕺🕺🥳🎉" },
     { id: "e6", image: "/justt.jpeg", caption: "Purest smile you'll get to see...Ladies and gentlemen that's Ancy Cate for you🥹😝🫰🙌✨💝🫶😌🫂😌🥳" },
   ];
-  
-  const scrapbookPhotos = [
-    { id: "s1", image: "/cate.jpeg", caption: "Kwa majina naitwa njoyeeee🙂😂😝💝😝" },
-    { id: "s2", image: "/catherine.jpeg", caption: "Matwins from different dimensions in time😝🫶💖😊" },
-    { id: "s3", image: "/cute.jpeg", caption: "Hapa mabaddies walilink up😂😂" },
-    { id: "s4", image: "/happy.jpeg", caption: "Cheka kama leo ni birthday yako😝😝😂🕺🥳" },
-    { id: "s5", image: "/baddie.jpeg", caption: "Kama kawa you were threatening me🙂🥲😂😂" },
-    { id: "s6", image: "/ancy.jpeg", caption: "Mimi na bestie wangu😭🥹🫂🫶💝✨" },
-  ];
-  
-  const cassettePhotoTeaser = { id: "m1", image: "ybil.jpeg", caption: "Qing Madi" };
-  const cassettePhotoMain = { id: "m2", image: "/mimi.jpeg", caption: "Nikita na modi😝😂💖" };
 
+  const scrapbookPhotos = [
+    { id: "s1", image: "/cate.jpeg", caption: "Smile for Modi kama leo ni birthday yako😝😝😂🕺🥳" },
+    { id: "s2", image: "/catherine.jpeg", caption: "I personally I'm grateful to have you in my life and i'm super grateful that you got to see another year pass by🥹🫶💝😝✨...cheers to many many more🥂🥂😝🫶💖😊" },
+    { id: "s3", image: "/cute.jpeg", caption: "Hapa i was lost for words since i realised nimesema wee ni mrembo sana🥲😂😂 anyways happy birthday🥂😝🕺🥳" },
+    { id: "s4", image: "/happy.jpeg", caption: "Btw hope you know that I'm very proud of you like genuinely💯💯😭🫶💝🫡✨ " },
+    { id: "s5", image: "/baddie.jpeg", caption: "Very cutesy and very rembo😭😭😭🫶💝🤗" },
+    { id: "s6", image: "/ancy.jpeg", caption: "Birthday gal na stingo zake deadlie deadlie😝🙌🙂😂🕺🥳" },
+  ];
+
+  const cassettePhotoTeaser = { id: "m1", image: "kwn.jpeg", caption: "kwn" };
+  const cassettePhotoMain = { id: "m2", image: "brent.jpeg", caption: "Brent" };
   const [showAllSitePhotos, setShowAllSitePhotos] = useState(false);
   const allSitePhotos = [
     ...earlyPhotos,
@@ -109,7 +103,6 @@ export default function BirthdayApp() {
     cassettePhotoTeaser,
     cassettePhotoMain,
   ];
-
   const [activeGift, setActiveGift] = useState(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
@@ -120,16 +113,13 @@ export default function BirthdayApp() {
   const mainAudioRef = useRef(null);
   const [eqHeights, setEqHeights] = useState([20, 40, 60, 30, 70, 50, 80, 45]);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
-
   const correctCode = "1712";
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isBirthdayUnlocked, setIsBirthdayUnlocked] = useState(false);
-
   const [isCountdownAvailable, setIsCountdownAvailable] = useState(false);
   const [inFinalCountdown, setInFinalCountdown] = useState(false);
   const [countdownSeconds, setCountdownSeconds] = useState(60);
   const countdownTimerRef = useRef(null);
-
   const canvasRef = useRef(null);
 
   const triggerCelebrationBurst = () => {
@@ -155,17 +145,14 @@ export default function BirthdayApp() {
     const targetDate = new Date("December 17, 2026 00:00:00").getTime();
     const countdownAvailableDate = new Date("December 16, 2026 23:58:00").getTime();
     const finalCountdownStartDate = new Date("December 16, 2026 23:59:00").getTime();
-
     const interval = setInterval(() => {
       const now = new Date().getTime();
       const difference = targetDate - now;
-
       if (now >= countdownAvailableDate) {
         setIsCountdownAvailable(true);
       } else {
         setIsCountdownAvailable(false);
       }
-
       if (difference <= 0) {
         setIsBirthdayUnlocked(true);
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -181,7 +168,6 @@ export default function BirthdayApp() {
           minutes: Math.floor((difference / 1000 / 60) % 60),
           seconds: Math.floor((difference / 1000) % 60),
         });
-
         if (now >= finalCountdownStartDate && now < targetDate && !inFinalCountdown) {
           const remainingSecs = Math.ceil(difference / 1000);
           setCountdownSeconds(remainingSecs);
@@ -190,7 +176,6 @@ export default function BirthdayApp() {
         }
       }
     }, 1000);
-
     return () => clearInterval(interval);
   }, [inFinalCountdown, stage]);
 
@@ -209,7 +194,6 @@ export default function BirthdayApp() {
         });
       }, 1000);
     }
-
     return () => {
       if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
     };
@@ -233,7 +217,6 @@ export default function BirthdayApp() {
     let width = 0;
     let height = 0;
     let dpr = window.devicePixelRatio || 1;
-
     const handleResize = () => {
       dpr = window.devicePixelRatio || 1;
       width = window.innerWidth;
@@ -244,10 +227,8 @@ export default function BirthdayApp() {
       canvas.style.height = `${height}px`;
       ctx.scale(dpr, dpr);
     };
-
     handleResize();
     window.addEventListener("resize", handleResize);
-
     const particleCount = Math.min(Math.floor((width * height) / 12000), 120);
     const particles = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
@@ -257,7 +238,6 @@ export default function BirthdayApp() {
       size: Math.random() * 2 + 1,
       isEmoji: Math.random() > 0.4,
     }));
-
     let mouseX = -1000;
     let mouseY = -1000;
     const handleMouseMove = (e) => {
@@ -265,7 +245,6 @@ export default function BirthdayApp() {
       mouseY = e.clientY;
     };
     window.addEventListener("mousemove", handleMouseMove);
-
     const render = () => {
       ctx.clearRect(0, 0, width, height);
       particles.forEach((p) => {
@@ -274,7 +253,6 @@ export default function BirthdayApp() {
           p.y = height + 20;
           p.x = Math.random() * width;
         }
-
         const dx = mouseX - p.x;
         const dy = mouseY - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -282,7 +260,6 @@ export default function BirthdayApp() {
           p.x -= (dx / dist) * 1.5;
           p.y -= (dy / dist) * 1.5;
         }
-
         ctx.globalAlpha = p.opacity;
         if (p.isEmoji) {
           ctx.font = `${p.size * 5 + 8}px sans-serif`;
@@ -294,7 +271,6 @@ export default function BirthdayApp() {
       });
       animationFrameId = requestAnimationFrame(render);
     };
-
     render();
     return () => {
       window.removeEventListener("resize", handleResize);
@@ -320,7 +296,6 @@ export default function BirthdayApp() {
     mainAudioRef.current.loop = true;
     teaserAudioRef.current.volume = 0.8;
     mainAudioRef.current.volume = 0.8;
-
     const unlockAndPlayAudio = () => {
       if (teaserAudioRef.current) {
         teaserAudioRef.current
@@ -335,7 +310,6 @@ export default function BirthdayApp() {
       window.removeEventListener("touchstart", unlockAndPlayAudio);
       window.removeEventListener("click", unlockAndPlayAudio);
     };
-
     teaserAudioRef.current
       .play()
       .then(() => {
@@ -347,7 +321,6 @@ export default function BirthdayApp() {
         window.addEventListener("touchstart", unlockAndPlayAudio, { once: true });
         window.addEventListener("click", unlockAndPlayAudio, { once: true });
       });
-
     return () => {
       teaserAudioRef.current?.pause();
       mainAudioRef.current?.pause();
@@ -358,14 +331,11 @@ export default function BirthdayApp() {
 
   const playSpecificTrack = (trackType) => {
     if ("vibrate" in navigator) navigator.vibrate(10);
-
     const targetAudio = trackType === "teaser" ? teaserAudioRef.current : mainAudioRef.current;
     const otherAudio = trackType === "teaser" ? mainAudioRef.current : teaserAudioRef.current;
-
     if (otherAudio && !otherAudio.paused) {
       otherAudio.pause();
     }
-
     if (targetAudio) {
       if (activeTrackPlaying === trackType && !targetAudio.paused) {
         targetAudio.pause();
@@ -441,11 +411,13 @@ Thank you for always being there.
 Thank you for listening to my problems when you also had alot on your table
 Thank you soo much for everything aki words can't express the amount of gratitude i have towards you
 Arigatoooo🥹😭😭🫂💝✨
-I'm so lucky to have you as my best friend.It's soo unfortunate that i realised this after i hurt you and for that i'll never cease saying sorry..You are my one and only bestie and no one can replace that in my life💯🫶☺️✨🥹😭🫂
-Btw i'm super proud of you in everything like fr...You really amaze me in a good way and keep up the good spirit...Tbh i didn't expect you to preach n stuff (sorry i doubted you🥲❤️) But mii i was really happy and proud of you ningekuwa na za cabbage ungepiga bash io day😂😂😂
-Alafu i won't hesitate to tell you the truth even if it's bitter hope you'd do the same for me
-And don't you ever forget that i'll always be here for you
+Lemme say sth real quick...First I hope this changes your view on people doing tech courses🥲🙂...Alafu you know I was deeply hurt knowing that you are being bullied like that shii ain't nice I too i'm a victim alafu to put matters worse yours ni for sth that ain't even true like even a blind person needs to lockin alafu ataona how beautiful you are...Even if the whole world says you ain't to me you are who you think you are and I ain't saying that ndioo uskie poa i'm just stating facts...I haven't thanked you enough...Thank you soo much for being there for me when i needed someone to talk to...Because of that talk I'm a bit better...Hata kama we didn't have that talk I'd still say "Ancy I'll always be here for you call me anytime like anything for you" Today I personally celebrate you for being you and not giving up,you fighting tough shii and winning and even when you lose imma be here to cheer you on till you back on your feet...Team Ancy forever and ever💝💝💝🫶🫂✨🥹...Happy birthday @justt.hyiapiness🥂🥹💝🫶🫂✨...Endea soda kwa bill yangu😂😂🙂
 Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
+
+  // Fill in your memories letter text here later
+  const memoriesText = `Write your memories letter here...
+
+[Add your favorite memories, inside jokes, and moments together here]`;
 
   return (
     <main className="flex min-h-screen w-screen flex-col items-center justify-center bg-purple-950 text-white font-mono relative p-4 overflow-hidden">
@@ -458,7 +430,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
           <span>Tap here to enable music💖💝</span>
         </div>
       )}
-
+     
       <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-0 w-full h-full" />
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/40 via-purple-950 to-purple-950 -z-10" />
 
@@ -498,7 +470,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
               </motion.div>
             </div>
             <div className="text-xs text-yellow-300 font-bold mb-2">
-              Guys the best thing that ever happened to me is about to have an anniversary😝🥳 🎉 ✨ 💕...Like fr fr 
+              Guys the best thing that ever happened to me is about to have an anniversary😝🥳 🎉 ✨ 💕...Like fr fr
             </div>
             <div className="grid grid-cols-4 gap-2 w-full max-w-sm mb-4">
               {Object.entries(timeLeft).map(([label, val]) => (
@@ -508,7 +480,6 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 </div>
               ))}
             </div>
-
             {isCountdownAvailable ? (
               <button
                 onClick={handleReplayCountdown}
@@ -520,11 +491,10 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
               <p className="mb-6 text-[10px] text-pink-300/70 border border-pink-400/30 px-3 py-1 rounded-full bg-purple-900/40">
                 🔒 Countdown Mode Unlocks December 16, 11:59 PM
               </p>
-            )}      
+            )}
             <p className="text-[15px] text-purple-300 mb-6 leading-relaxed">
-              Before that time arrives, take this time and admire your beautiful self😝😍🥰🤗😚 
+              Before that time arrives, take this time and admire your beautiful self😝😍🥰🤗😚
             </p>
-           
             <p className="text-[18px] text-purple-300 mb-6 leading-relaxed">It's almost time aki fr✨💝🫶🥹🫰🫂☺️</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 w-full mb-4">
               {earlyPhotos.map((photo) => (
@@ -556,10 +526,9 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
             className="z-20 flex flex-col items-center justify-center text-center max-w-md w-full bg-purple-950/90 border-4 border-yellow-400 p-8 rounded-3xl shadow-[0_0_60px_rgba(250,204,21,0.6)] backdrop-blur-xl"
           >
             <h2 className="text-lg font-bold text-pink-300 mb-2 uppercase tracking-wider">
-              NOVEMBER 16TH 11:59 PM ⏰
+              DECEMBER 16TH 11:59 PM ⏰
             </h2>
             <p className="text-xs text-yellow-200 mb-6 font-semibold">GET READY FOR justt hyiapiness'S SPECIAL MOMENT!</p>
-
             <div className="relative flex items-center justify-center w-40 h-40 mb-6">
               <motion.div
                 key={countdownSeconds}
@@ -587,7 +556,6 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 />
               </svg>
             </div>
-
             <p className="text-xs text-pink-200 animate-pulse">Counting down to Midnight... ✨</p>
           </motion.div>
         )}
@@ -623,7 +591,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
               Happy Birthday & Anniversary justt hyiapiness! 🎉
             </h1>
             <p className="text-xs text-purple-200 mb-6 leading-relaxed">
-              The countdown has completed. Your personalized experience is ready to be unlocked!
+              The countdown has completed. Your modi-fied experience is ready to be unlocked!
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
@@ -664,38 +632,33 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 <img src="/nezuko.gif" alt="Nezuko" className="w-full h-full object-contain" />
               </motion.div>
             </div>
-            <p className="text-xs font-bold text-pink-300 mb-1">BEST FRIENDS FOREVER 💕</p>
             <p className="text-[10px] text-purple-200 mb-4">GUESS THE PASSWORD 🔑🔑🔑</p>
-            
+
             {/* --- MULTI-STAGE ANIMATED CLUE CLOUD --- */}
             <AnimatePresence>
               {showClue && (
                 <motion.div
                   key={attemptCount >= 2 ? "clue-final" : "clue-first"}
                   initial={{ opacity: 0, scale: 0.3, y: 15 }}
-                  animate={{ 
-                    opacity: 1, 
-                    scale: 1, 
-                    y: [0, -6, 0] 
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    y: [0, -6, 0],
                   }}
                   exit={{ opacity: 0, scale: 0.3, y: 10 }}
-                  transition={{ 
+                  transition={{
                     y: { repeat: Infinity, duration: 2.5, ease: "easeInOut" },
                     duration: 0.4,
                     type: "spring",
                     stiffness: 260,
-                    damping: 18
+                    damping: 18,
                   }}
                   className="mb-4 relative bg-white/95 text-purple-950 px-5 py-3 rounded-[2rem] shadow-[0_0_20px_rgba(255,255,255,0.4)] border-2 border-pink-300 max-w-[260px] text-center z-10"
                 >
-                  {/* Outer Cloud Bumps */}
                   <div className="absolute -top-3 left-4 w-7 h-7 bg-white/95 rounded-full border-t-2 border-pink-300 -z-10" />
                   <div className="absolute -top-4 right-6 w-9 h-9 bg-white/95 rounded-full border-t-2 border-pink-300 -z-10" />
                   <div className="absolute -bottom-2 left-6 w-6 h-6 bg-white/95 rounded-full -z-10" />
-
-                  {/* Cloud Tail Pointing to Passcode Boxes */}
                   <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[8px] border-t-white/95" />
-
                   <p className="text-[11px] font-extrabold text-purple-900 leading-tight">
                     💡 <span className="text-pink-600 font-bold">
                       {attemptCount === 1 ? "FIRST CLUE:" : "FINAL CLUE:"}
@@ -747,7 +710,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
               </button>
               <button
                 onClick={handleUnlock}
-                className="bg-purple-900/80 hover:bg-green-500 text-purple-950 font-bold py-2 rounded border border-yellow-400 active:scale-95 transition-all text-xs"
+                className="bg-purple-900/80 hover:bg-green-500 text-yellow-300 font-bold py-2 rounded border border-yellow-400 active:scale-95 transition-all text-xs"
               >
                 OK
               </button>
@@ -795,9 +758,9 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
               </div>
             </div>
             <h1 className="text-xl font-bold text-pink-300 mb-2 leading-relaxed">
-              HAPPY BIRTHDAY, BESTIE! 🎉
+              HAPPY BIRTHDAY, Ancy 🎉
             </h1>
-            <p className="text-xs text-purple-200 mb-6">Are you ready for your present mamaaaa? 🫣</p>
+            <p className="text-xs text-purple-200 mb-6">Are you ready for your present😝🕺🥳</p>
             <button
               onClick={() => {
                 playRetroSound("click");
@@ -826,7 +789,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
             </div>
             <div className="bg-purple-900/80 border border-pink-400 p-4 rounded mb-6 text-left">
               <p className="text-xs text-pink-200 leading-relaxed">
-                Hey Joy! I prepared this special birthday sanctuary just for you. Ready to explore your presents? ✨
+                Hey Ancy! I prepared this special birthday sanctuary just for you. Ready to explore your presents? ✨
               </p>
             </div>
             <button
@@ -887,7 +850,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 className="cursor-pointer bg-purple-900/80 border-2 border-pink-400 p-4 rounded text-center shadow-lg hover:border-yellow-300 transition-all"
               >
                 <span className="text-2xl block mb-1">📸</span>
-                <p className="text-xs font-bold text-pink-300">UREMBO WA BESTIE WANGU</p>
+                <p className="text-xs font-bold text-pink-300">📸 JUSTT HYIAPINESS MANENOZ 📸</p>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.03 }}
@@ -899,7 +862,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 className="cursor-pointer bg-purple-900/80 border-2 border-pink-400 p-4 rounded text-center shadow-lg hover:border-yellow-300 transition-all"
               >
                 <span className="text-2xl block mb-1">🎵</span>
-                <p className="text-xs font-bold text-pink-300">JOY'S TAPE 🎵</p>
+                <p className="text-xs font-bold text-pink-300"> modify premium🥲🙂🎵</p>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.03 }}
@@ -911,7 +874,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 className="cursor-pointer bg-purple-900/80 border-2 border-blue-400 p-4 rounded text-center shadow-lg hover:border-yellow-300 transition-all"
               >
                 <span className="text-2xl block mb-1">✨</span>
-                <p className="text-xs font-bold text-blue-300">MEMORIES</p>
+                <p className="text-xs font-bold text-blue-300">UDAKU😂🥲</p>
               </motion.div>
             </div>
           </motion.div>
@@ -941,9 +904,10 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                   </div>
                 </div>
               )}
+
               {activeGift === "photos" && (
                 <div className="flex flex-col flex-1 overflow-hidden">
-                  <h3 className="text-sm font-bold text-yellow-300 mb-2 text-center">📸 UREMBO WA BESTIE WANGU 📸</h3>
+                  <h3 className="text-sm font-bold text-yellow-300 mb-2 text-center">📸 JUSTT HYIAPINESS MANENOZ 📸</h3>
                   <p className="text-[10px] text-pink-300 text-center mb-4">TAP ANY PHOTO TO VIEW FULLSCREEN 🖼️</p>
                   <div className="flex justify-center mb-4">
                     <button
@@ -951,9 +915,9 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                         playRetroSound("click");
                         setShowAllSitePhotos(!showAllSitePhotos);
                       }}
-                      className="bg-purple-900 hover:bg-yellow-300 border border-pink-400 text-purple-950 font-bold px-4 py-1.5 rounded text-[10px] transition-all"
+                      className="bg-purple-900 hover:bg-yellow-300 border border-pink-400 text-yellow-300 hover:text-purple-950 font-bold px-4 py-1.5 rounded text-[10px] transition-all"
                     >
-                      {showAllSitePhotos ? "SHOW 'UREMBO WA BESTIE PICS' ONLY 📸" : "VIEW ALL SITE PHOTOS 🖼️"}
+                      {showAllSitePhotos ? "SHOW '📸 JUSTT HYIAPINESS MANENOZ 📸'" : "VIEW ALL SITE PHOTOS 🖼️"}
                     </button>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto pr-2 max-h-[350px]">
@@ -975,9 +939,11 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                   </div>
                 </div>
               )}
+
               {activeGift === "music" && (
                 <div className="overflow-y-auto pr-2">
-                  <h3 className="text-sm font-bold text-yellow-300 mb-4 text-center">🎵 JOY'S SPECIAL MIXTAPE COLLECTION 🎵</h3>
+                  <p className="text-xs text-pink-300 text-center mb-4">🎵 modify premium🥲🙂 🎵</p>
+                  <h3 className="text-sm font-bold text-yellow-300 mb-4 text-center">🎵 modify premium🥲🙂 🎵</h3>
                   <div className="flex items-end justify-center gap-1 h-10 w-full mb-6 bg-purple-950 border border-pink-400/40 p-2 rounded">
                     {eqHeights.map((h, i) => (
                       <div
@@ -989,7 +955,6 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-purple-900/80 border border-pink-400 p-4 rounded flex flex-col items-center">
-                      {/* <p className="text-xs font-bold text-yellow-300 mb-2">TAPE 1: INTRO VIBES 🎧</p> */}
                       <p className="text-center text-xs text-white">{teaserTrack.title}</p>
                       <p className="text-[9px] text-pink-300 mb-3">{teaserTrack.artist}</p>
                       <button
@@ -1009,11 +974,8 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                       </button>
                     </div>
                     <div className="bg-purple-900/80 border border-pink-400 p-4 rounded flex flex-col items-center">
-                      {/* <p className="text-xs font-bold text-yellow-300 mb-2">This is song reminds me of you like kabisaa🥲💯💯💖💝🫶</p> */}
                       <p className="text-center text-xs text-pink-200">{mainTrack.title}</p>
                       <p className="text-[9px] text-pink-300 mb-3">{mainTrack.artist}</p>
-                       <p className="text-[9px] font-bold text-yellow-300 mb-2">This is song reminds me of you like kabisaa🥲💯💯💖💝🫶</p>
-                      
                       <button
                         onClick={() => {
                           playRetroSound("click");
@@ -1033,43 +995,19 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                   </div>
                 </div>
               )}
-             {activeGift === "wishes" && (
-  <div className="overflow-y-auto pr-2 flex flex-col items-center">
-    <h3 className="text-sm font-bold text-yellow-300 mb-4 text-center">
-      ✨ MEMORIES ✨
-    </h3>
-    <div 
-      onClick={() => {
-        playRetroSound("click");
-        setSelectedPhoto({ 
-          id: "m_memories", 
-          image: "/image.png", 
-          caption: "Cheki peng ✨💖🥹🙌😝💝🫰🫶" 
-        });
-      }}
-      className="bg-purple-900/60 border border-pink-400/50 p-3 rounded max-w-sm w-full cursor-pointer group hover:border-yellow-300 transition-all flex flex-col items-center"
-    >
-      <div className="relative aspect-square w-full overflow-hidden rounded bg-purple-950">
-        <img
-          src="/image.png"
-          alt="Memories"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
-      </div>
-      
-      {/* Personalized Caption Container */}
-      <div className="mt-3 w-full bg-purple-950/80 border border-pink-400/40 p-2.5 rounded text-center">
-        <p className="text-xs text-pink-200 font-serif leading-relaxed italic">
-          "Don't ever let anyone take away your smile🌸✨"
-        </p>
-      </div>
 
-      <p className="text-[9px] text-yellow-300/80 font-mono mt-2">
-        Tap photo to view fullscreen 🖼️
-      </p>
-    </div>
-  </div>
-)}
+              {activeGift === "wishes" && (
+                <div className="overflow-y-auto pr-2">
+                  <h3 className="text-sm font-bold text-yellow-300 mb-4 text-center">✨ UDAKU ✨</h3>
+                  <div className="bg-purple-900/60 border border-pink-400/50 p-4 rounded text-xs text-pink-200 leading-relaxed whitespace-pre-line font-serif">
+                    {`I know you love udaku so I made sure to include some udaku vibes in this web app for you😝🫶.The urge to put Don Toliver in this web app was super strong khaii hadi si amini hayuko hapa😂😂🥲
+                    But anyways happy birthday and enjoy your special day🥹🫶💝😝✨
+                    Sasa for the udaku part...(For more udaku you know where to find me😝😂🥲)
+                   My phone disappointed me big time...Aki i loast of your pics zingine sexy sexy😝😝wacha tuh🥲😂😂...Yenye imeniuma sana ni zile za detective man na the mini Ancy😭😭😭😭...Ig umeponea but anyways enjoy your day and have fun with this web app I made for you🥹🫶💝😝✨Happy birthday and happy anniversary to you 🥹🫶💝😝✨`}
+                  </div>
+                </div>
+              )}
+
               <button
                 onClick={() => {
                   playRetroSound("click");
@@ -1117,7 +1055,6 @@ function LightboxModal({
   playRetroSound,
 }) {
   const [toastMessage, setToastMessage] = useState("");
-
   const rawPool = earlyPhotos?.some((p) => p.id === selectedPhoto.id)
     ? earlyPhotos
     : scrapbookPhotos?.some((p) => p.id === selectedPhoto.id)
@@ -1126,7 +1063,6 @@ function LightboxModal({
     ? allSitePhotos
     : [selectedPhoto];
   const photoPool = rawPool.filter((p) => p && (p.image || p.src));
-
   if (photoPool.length === 0) return null;
   const foundIndex = photoPool.findIndex((p) => p.id === selectedPhoto.id);
   const currentIndex = foundIndex !== -1 ? foundIndex : 0;
