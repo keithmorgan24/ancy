@@ -71,8 +71,8 @@ export default function BirthdayApp() {
   const finalClue = "Think of a very special date in December! 📅✨";
 
   const teaserTrack = {
-    title: "YBIL(You believe in love) ",
-    artist: "QIng Madi ft Kizz Daniel",
+    title: "Worst behaviour ",
+    artist: "Kwn ft Kehlani",
     file: "/teaser.m4a",
   };
   const mainTrack = {
