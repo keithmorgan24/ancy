@@ -513,6 +513,8 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                 </button>
               ))}
             </div>
+      
+
           </motion.div>
         )}
 
@@ -758,7 +760,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
               </div>
             </div>
             <h1 className="text-xl font-bold text-pink-300 mb-2 leading-relaxed">
-              HAPPY BIRTHDAY, Ancy 🎉
+              HAPPY BIRTHDAY,ANCY 🎉
             </h1>
             <p className="text-xs text-purple-200 mb-6">Are you ready for your present😝🕺🥳</p>
             <button
@@ -789,7 +791,7 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
             </div>
             <div className="bg-purple-900/80 border border-pink-400 p-4 rounded mb-6 text-left">
               <p className="text-xs text-pink-200 leading-relaxed">
-                Hey Ancy! I prepared this special birthday sanctuary just for you. Ready to explore your presents? ✨
+                Hey Ancy! I prepared this special modi-fied birthday experience/present just for you. Ready to explore your presents? ✨
               </p>
             </div>
             <button
@@ -1003,7 +1005,8 @@ Ningwendete Mwendwa Wakwa🥹💝🫶🫂✨ `;
                     {`I know you love udaku so I made sure to include some udaku vibes in this web app for you😝🫶.The urge to put Don Toliver in this web app was super strong khaii hadi si amini hayuko hapa😂😂🥲
                     But anyways happy birthday and enjoy your special day🥹🫶💝😝✨
                     Sasa for the udaku part...(For more udaku you know where to find me😝😂🥲)
-                   My phone disappointed me big time...Aki i loast of your pics zingine sexy sexy😝😝wacha tuh🥲😂😂...Yenye imeniuma sana ni zile za detective man na the mini Ancy😭😭😭😭...Ig umeponea but anyways enjoy your day and have fun with this web app I made for you🥹🫶💝😝✨Happy birthday and happy anniversary to you 🥹🫶💝😝✨`}
+                   My phone disappointed me big time...Aki I lost most of your pics zingine sexy sexy😝😝wacha tuh🥲😂😂...Yenye imeniuma sana ni zile za detective Cate🥲😂 na the mini Ancy with the soda😭😭😭😭...Ig umeponea but anyways enjoy your day and have fun with this web app I made for you🥹🫶💝😝✨Happy birthday and happy anniversary to you 🥹🫶💝😝✨
+                   alafu try to catch the stars kwa this webapp😂😂 `}
                   </div>
                 </div>
               )}
